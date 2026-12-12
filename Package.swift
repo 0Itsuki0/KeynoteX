@@ -19,7 +19,15 @@ let package = Package(
             name: "KeynoteX",
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
+                .defaultIsolation(nil),   // generated types must stay nonisolated; see README "Build time issue"
             ],
+        ),
+        .executableTarget(
+            name: "Examples",
+            dependencies: [
+                "KeynoteX"
+            ],
+            path: "Examples"
         ),
         .testTarget(
             name: "KeynoteXTests",

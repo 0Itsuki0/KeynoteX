@@ -1,0 +1,92 @@
+import Foundation
+
+/// An arrangement of a text area into columns of specified widths.
+///
+/// Each of the column and gutter widths is specified, and together they must total 100.
+///
+/// For more information, see
+/// https://developer.apple.com/documentation/KeynoteInterchangeFormat/ColumnMetrics.UnequalColumnsDescription
+/// for full documentation.
+// MARK: - ColumnMetricsUnequalColumnsDescriptionSchema
+public struct ColumnMetricsUnequalColumnsDescriptionSchema: Codable, Hashable, Equatable, Sendable {
+    /// The width of each column, as a percentage of the width available for text inside the
+    /// container (its width less its padding). The number of columns is the length of this
+    /// array, and the column widths together with the gutter widths must total 100. Validation:
+    /// minimum `1` item, maximum `10` items.
+    public var columnWidths: [Double]
+    /// The width of the gutter following each column, as a percentage of the width available for
+    /// text inside the container (its width less its padding). The array's length must be
+    /// exactly one less than the number of column widths, or the content is rejected; if it's
+    /// omitted, there are no gutters, which is valid only for a single column. Validation:
+    /// minimum `1` item, maximum `9` items.
+    public var gutterWidths: [Double]?
+    /// The identifier of the preset that this value adopts. A property that's absent here uses
+    /// that preset, then its parent chain, and a property that's present here takes precedence.
+    /// An identifier that matches no preset isn't an error: the properties it might supply fall
+    /// back to their declared defaults. Declare presets in `presets.json`; a few types look
+    /// first in the document's stylesheet, and their descriptions explain this.
+    public var presetIdentifier: String?
+    public var typeIdentifier: ColumnMetricsUnequalColumnsDescriptionSchemaTypeIdentifier?
+    /// The version of this object, in major.minor format. An object without one uses the latest
+    /// version of its type, so you can leave it out.
+    public var version: String?
+
+    public enum CodingKeys: String, CodingKey {
+        case columnWidths = "column_widths"
+        case gutterWidths = "gutter_widths"
+        case presetIdentifier = "preset_identifier"
+        case typeIdentifier = "type_identifier"
+        case version = "version"
+    }
+
+    public init(columnWidths: [Double], gutterWidths: [Double]?, presetIdentifier: String?, typeIdentifier: ColumnMetricsUnequalColumnsDescriptionSchemaTypeIdentifier?, version: String?) {
+        self.columnWidths = columnWidths
+        self.gutterWidths = gutterWidths
+        self.presetIdentifier = presetIdentifier
+        self.typeIdentifier = typeIdentifier
+        self.version = version
+    }
+}
+
+// MARK: ColumnMetricsUnequalColumnsDescriptionSchema convenience initializers and mutators
+
+public extension ColumnMetricsUnequalColumnsDescriptionSchema {
+    init(data: Data) throws {
+        self = try newJSONDecoder().decode(ColumnMetricsUnequalColumnsDescriptionSchema.self, from: data)
+    }
+
+    init(_ json: String, using encoding: String.Encoding = .utf8) throws {
+        guard let data = json.data(using: encoding) else {
+            throw NSError(domain: "JSONDecoding", code: 0, userInfo: nil)
+        }
+        try self.init(data: data)
+    }
+
+    init(fromURL url: URL) throws {
+        try self.init(data: try Data(contentsOf: url))
+    }
+
+    func with(
+        columnWidths: [Double]? = nil,
+        gutterWidths: [Double]?? = nil,
+        presetIdentifier: String?? = nil,
+        typeIdentifier: ColumnMetricsUnequalColumnsDescriptionSchemaTypeIdentifier?? = nil,
+        version: String?? = nil
+    ) -> ColumnMetricsUnequalColumnsDescriptionSchema {
+        return ColumnMetricsUnequalColumnsDescriptionSchema(
+            columnWidths: columnWidths ?? self.columnWidths,
+            gutterWidths: gutterWidths ?? self.gutterWidths,
+            presetIdentifier: presetIdentifier ?? self.presetIdentifier,
+            typeIdentifier: typeIdentifier ?? self.typeIdentifier,
+            version: version ?? self.version
+        )
+    }
+
+    func jsonData() throws -> Data {
+        return try newJSONEncoder().encode(self)
+    }
+
+    func jsonString(encoding: String.Encoding = .utf8) throws -> String? {
+        return String(data: try self.jsonData(), encoding: encoding)
+    }
+}
