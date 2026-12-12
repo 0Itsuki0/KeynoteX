@@ -1,4 +1,4 @@
-#  KeynoteX
+#  (WIP) KeynoteX
 
 A Package built on top of Apple's [Keynote Interchange Format](https://developer.apple.com/documentation/keynoteinterchangeformat),
 providing Swift interfaces for working with Keynote presentation using this Keynote Interchange Format.
@@ -126,15 +126,15 @@ Use side: Code that uses these types doesn't change: `object.table?.identifier =
 | Type checking (perform-sema) | ~9 s |
 | SIL optimization | 1.6 s |
 
-**IR size per job.** Each job compiles a batch of files and is named after the batch's first file. "Wall" is each job's own duration; jobs overlap, so the longest one (299.9 s) is roughly the whole 307 s build.
+**IR size per job.** Each job compiles a batch of ~40–100 files and is **named after the batch's first file only**. The name says nothing about which file is expensive: `Indirect.swift` compiles to 31 KB. "Wall" is each job's own duration; jobs overlap, so the longest one (299.9 s) is roughly the whole 307 s build. "Heaviest compiled files" lists each file's **compiled output (`.o`) size, not its source size**. The sources are only 4–18 KB (99–369 lines), for example `ParagraphConstituentSchema.swift` is 99 lines and compiles to 119.5 MB. The files are attributed from the sorted file order and each file's `.o` size, because the compiler doesn't record batch membership. Batch boundaries are therefore approximate.
 
-| Job | Wall | IR instructions | Object bytes |
-|---|---|---|---|
-| `Indirect.swift` batch | 299.9 s | 99.5 M | 209.9 MB |
-| `ChartCommonSchema.swift` batch | 258.8 s | 88.0 M | 186.1 MB |
-| `ListLevelTypeSchemaTypeIdentifier.swift` batch | 215.9 s | 65.0 M | 130.1 MB |
-| `SlideBackgroundSchemaTypeIdentifier.swift` batch | 186.4 s | 55.7 M | 121.4 MB |
-| next largest | 32.3 s | 7.2 M | 15.1 MB |
+| Job (named after first file) | Wall | IR instructions | Object bytes | Heaviest compiled files (`.o` size) |
+|---|---|---|---|---|
+| `Indirect.swift` batch | 299.9 s | 99.5 M | 209.9 MB | `CanvasObjectSchema` 110.4 MB, `CategoryComparisonChartSchema` 73.1 MB |
+| `ChartCommonSchema.swift` batch | 258.8 s | 88.0 M | 186.1 MB | `ChartCommonSchema` 87.6 MB, `ChartSchema` 86.3 MB |
+| `ListLevelTypeSchemaTypeIdentifier.swift` batch | 215.9 s | 65.0 M | 130.1 MB | `ParagraphConstituentSchema` 119.5 MB |
+| `SlideBackgroundSchemaTypeIdentifier.swift` batch | 186.4 s | 55.7 M | 121.4 MB | `SlideObjectSchema` 100.3 MB |
+| next largest (`ConnectionLineEndAnchorMagnetSchemaClass.swift` batch) | 32.3 s | 7.2 M | 15.1 MB | `CorrelationChartSchema` 12.3 MB |
 
 **Largest object files** (the linked `KeynoteX.o` was 585.2 MB):
 
@@ -182,6 +182,8 @@ The rest of the data follows from that:
 1. **Huge value witnesses.** For every type, the compiler emits code to copy, assign and destroy one value, walking every nested field and optional. For ~1 MB types that code is enormous: `assignWithCopy for CanvasObjectSchema` alone is 53 MB.
 2. **Huge object files.** The six types containing the big trees produce 73–120 MB of object code each, about 585 MB in total.
 3. **Time spent in the backend.** Almost all the build time is LLVM turning that code into machine code (SIL-and-LLVM-processing: 1,140 s summed over jobs). Type-checking takes ~9 s.
+
+**Note: what drives build time is the number of non-trivial nested fields, not raw layout bytes.** The generated copy code has to handle every field that needs work when copied, such as reference-counted values (`String`, arrays) and optionals whose case must be checked. A type holding 1 MB of plain `Double`s would be copied with one memory copy and compile quickly. For these schemas, layout size and code size grow together, because the types are large precisely because they nest many such fields. That holds for these schemas, not in general.
 
 This also explains what didn't help. Removing `Hashable` / `Equatable` / `Sendable`, writing `Codable` by hand, using `let` instead of `var`, or putting everything in one file doesn't change how big the types are, so the copy code stays the same size. Only storing the nested structs out of line (`@Indirect`) shrinks the types (979,680 → 112 bytes) and the build (307 s → 6 s).
 
