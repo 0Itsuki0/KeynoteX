@@ -45,7 +45,7 @@ public struct StylesheetSchema: Codable, Hashable, Equatable, Sendable {
     /// The preset styles that you can apply to text boxes. If you omit this property, it
     /// defaults to the document's built-in text box styles.
     public var textboxStyles: [StylesheetShapeStyleSchema]?
-    public var typeIdentifier: StylesheetSchemaTypeIdentifier?
+    public let typeIdentifier: StylesheetSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

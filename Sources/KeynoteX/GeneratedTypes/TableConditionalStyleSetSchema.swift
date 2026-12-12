@@ -18,7 +18,7 @@ public struct TableConditionalStyleSetSchema: Codable, Hashable, Equatable, Send
     /// The ordered list of conditional highlighting rules, with a maximum of 15. The first rule
     /// whose predicate is true for the cell is applied, and the rules after it aren't.
     public var rules: [TableConditionalStyleSetRuleSchema]
-    public var typeIdentifier: TableConditionalStyleSetSchemaTypeIdentifier?
+    public let typeIdentifier: TableConditionalStyleSetSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

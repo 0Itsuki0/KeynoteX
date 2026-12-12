@@ -26,7 +26,7 @@ public struct CharacterPropertiesFontFeaturesTypeSchema: Codable, Hashable, Equa
     public var presetIdentifier: String?
     /// The identifier of the setting to apply within the feature type named by `feature`.
     public var selector: Int
-    public var typeIdentifier: CharacterPropertiesFontFeaturesTypeSchemaTypeIdentifier?
+    public let typeIdentifier: CharacterPropertiesFontFeaturesTypeSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

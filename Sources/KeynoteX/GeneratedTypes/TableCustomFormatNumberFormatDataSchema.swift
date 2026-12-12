@@ -73,7 +73,7 @@ public struct TableCustomFormatNumberFormatDataSchema: Codable, Hashable, Equata
     public var showThousandsSeparator: Bool?
     /// The total number of decimal-side digit placeholders: `0`, `#`, and `?` combined.
     public var totalNumberOfDecimalPlaceholdersInFormat: Int?
-    public var typeIdentifier: TableCustomFormatNumberFormatDataSchemaTypeIdentifier?
+    public let typeIdentifier: TableCustomFormatNumberFormatDataSchemaTypeIdentifier?
     /// Whether to render in accounting style: currency symbol left-aligned with padding,
     /// negative values in parentheses.
     public var useAccountingStyle: Bool?

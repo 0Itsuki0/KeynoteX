@@ -107,7 +107,7 @@ public struct TableSchema: Codable, Hashable, Equatable, Sendable {
     /// The filter and sort rules applied to this table, in `filter_set` and `sort`; `content`
     /// holds the result.
     @Indirect public var transformation: TableTransformationInfoSchema?
-    public var typeIdentifier: TableSchemaTypeIdentifier?
+    public let typeIdentifier: TableSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

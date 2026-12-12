@@ -29,7 +29,7 @@ public struct FillGradientFlavorRadialSchema: Codable, Hashable, Equatable, Send
     /// The center point of the radial gradient, relative to a rectangle defined by
     /// `base_natural_size`.
     @Indirect public var startPoint: PositionSchema
-    public var typeIdentifier: FillGradientFlavorRadialSchemaTypeIdentifier?
+    public let typeIdentifier: FillGradientFlavorRadialSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

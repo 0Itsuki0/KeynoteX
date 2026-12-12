@@ -36,7 +36,7 @@ public struct TableVisualPropertiesHeaderFooterStrokePropertiesSchema: Codable, 
     public var separatorStroke: StrokeSchema?
     /// Whether `separator_stroke` is visible.
     public var separatorVisible: Bool?
-    public var typeIdentifier: TableVisualPropertiesHeaderFooterStrokePropertiesSchemaTypeIdentifier?
+    public let typeIdentifier: TableVisualPropertiesHeaderFooterStrokePropertiesSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

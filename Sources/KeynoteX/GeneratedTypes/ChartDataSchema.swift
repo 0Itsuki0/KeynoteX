@@ -41,7 +41,7 @@ public struct ChartDataSchema: Codable, Hashable, Equatable, Sendable {
     /// bubble series' size values, follow in either case. Only scatter and bubble charts use it;
     /// other chart types ignore it.
     public var sharedXvalues: Bool?
-    public var typeIdentifier: ChartDataSchemaTypeIdentifier?
+    public let typeIdentifier: ChartDataSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

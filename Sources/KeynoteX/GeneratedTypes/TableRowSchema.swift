@@ -43,7 +43,7 @@ public struct TableRowSchema: Codable, Hashable, Equatable, Sendable {
     /// The default paragraph and text style for cells in the row. It overrides the table and
     /// column defaults, and `Table.Cell.text_properties` overrides it for an individual cell.
     @Indirect public var textProperties: ParagraphPropertiesSchema?
-    public var typeIdentifier: TableRowSchemaTypeIdentifier?
+    public let typeIdentifier: TableRowSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

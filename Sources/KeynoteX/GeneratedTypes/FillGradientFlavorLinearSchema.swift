@@ -39,7 +39,7 @@ public struct FillGradientFlavorLinearSchema: Codable, Hashable, Equatable, Send
     /// combined with `end_point` and `base_natural_size`; when all three are present, they take
     /// precedence over `angle`. Version 1.0 readers ignore it and render from `angle`.
     @Indirect public var startPoint: PositionSchema?
-    public var typeIdentifier: FillGradientFlavorLinearSchemaTypeIdentifier?
+    public let typeIdentifier: FillGradientFlavorLinearSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out. The latest version of
     /// `Fill.Gradient.Flavor.Linear` is 1.1.

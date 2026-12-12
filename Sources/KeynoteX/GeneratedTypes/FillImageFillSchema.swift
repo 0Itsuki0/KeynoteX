@@ -23,7 +23,7 @@ public struct FillImageFillSchema: Codable, Hashable, Equatable, Sendable {
     public var technique: FillImageFillTechniqueSchema
     /// A color laid over the image, usually with an opacity less than 1. The default is none.
     @Indirect public var tintColor: ColorSchema?
-    public var typeIdentifier: FillImageFillSchemaTypeIdentifier?
+    public let typeIdentifier: FillImageFillSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

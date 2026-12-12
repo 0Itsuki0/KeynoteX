@@ -45,7 +45,7 @@ public struct TableCellPropertiesSchema: Codable, Hashable, Equatable, Sendable 
     public var presetIdentifier: String?
     /// Whether text that exceeds the column width wraps to more lines (`true`) or clip (`false`).
     public var textWrap: Bool?
-    public var typeIdentifier: TableCellPropertiesSchemaTypeIdentifier?
+    public let typeIdentifier: TableCellPropertiesSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

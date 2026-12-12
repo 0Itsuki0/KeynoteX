@@ -21,7 +21,7 @@ public struct StylesheetMediaStyleMediaPropertiesSchema: Codable, Hashable, Equa
     @Indirect public var reflection: ReflectionSchema?
     public var shadow: Shadow?
     public var stroke: StylesheetMediaStyleMediaPropertiesSchemaStroke?
-    public var typeIdentifier: StylesheetMediaStyleMediaPropertiesSchemaTypeIdentifier?
+    public let typeIdentifier: StylesheetMediaStyleMediaPropertiesSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

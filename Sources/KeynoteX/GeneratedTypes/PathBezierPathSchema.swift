@@ -28,7 +28,7 @@ public struct PathBezierPathSchema: Codable, Hashable, Equatable, Sendable {
     /// the owner has no geometry, `space` must equal those bounds, and the points are then
     /// absolute coordinates in the containing slide.
     @Indirect public var space: RectSchema?
-    public var typeIdentifier: PathBezierPathSchemaTypeIdentifier?
+    public let typeIdentifier: PathBezierPathSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

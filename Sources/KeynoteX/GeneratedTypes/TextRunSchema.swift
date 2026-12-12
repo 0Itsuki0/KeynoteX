@@ -23,7 +23,7 @@ public struct TextRunSchema: Codable, Hashable, Equatable, Sendable {
     /// from a stylesheet character style; otherwise, the properties are written in the run
     /// itself.
     @Indirect public var style: CharacterPropertiesSchema?
-    public var typeIdentifier: TextRunSchemaTypeIdentifier?
+    public let typeIdentifier: TextRunSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

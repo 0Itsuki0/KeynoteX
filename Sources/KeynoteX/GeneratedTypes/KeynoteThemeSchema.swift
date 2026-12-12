@@ -37,7 +37,7 @@ public struct KeynoteThemeSchema: Codable, Hashable, Equatable, Sendable {
     /// identifier or name. If it's absent, it defaults to the theme's layouts. Validation:
     /// minimum `1` item.
     public var slideLayouts: [SlideLayoutSchema]?
-    public var typeIdentifier: KeynoteThemeSchemaTypeIdentifier?
+    public let typeIdentifier: KeynoteThemeSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

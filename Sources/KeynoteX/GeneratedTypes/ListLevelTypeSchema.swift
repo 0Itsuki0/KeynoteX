@@ -26,7 +26,7 @@ public struct ListLevelTypeSchema: Codable, Hashable, Equatable, Sendable {
     /// multiple of the paragraph's font size rather than in points. Validation: minimum value
     /// `0`.
     public var textIndent: Double
-    public var typeIdentifier: ListLevelTypeSchemaTypeIdentifier?
+    public let typeIdentifier: ListLevelTypeSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

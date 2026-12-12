@@ -23,7 +23,7 @@ public struct TableCellFormulaIDBasedFormulaSchema: Codable, Hashable, Equatable
     /// The cell references used by the expression, one entry for each placeholder. Their order
     /// must match the `{refN}` indices in `expression`.
     public var references: [TableCellFormulaCellReferenceSchema]?
-    public var typeIdentifier: TableCellFormulaIDBasedFormulaSchemaTypeIdentifier?
+    public let typeIdentifier: TableCellFormulaIDBasedFormulaSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

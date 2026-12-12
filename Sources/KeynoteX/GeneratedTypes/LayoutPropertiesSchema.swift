@@ -33,7 +33,7 @@ public struct LayoutPropertiesSchema: Codable, Hashable, Equatable, Sendable {
     /// first in the document's stylesheet, and their descriptions explain this.
     public var presetIdentifier: String?
     public var shrinkToFit: Bool?
-    public var typeIdentifier: LayoutPropertiesSchemaTypeIdentifier?
+    public let typeIdentifier: LayoutPropertiesSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

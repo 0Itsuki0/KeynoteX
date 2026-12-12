@@ -49,7 +49,7 @@ public struct TablePredicateSchema: Codable, Hashable, Equatable, Sendable {
     /// `text_not_starts_with`, `text_not_ends_with`). If it's omitted, it defaults to
     /// `case_insensitive`.
     public var qualifier: TablePredicateQualifierSchema?
-    public var typeIdentifier: TablePredicateSchemaTypeIdentifier?
+    public let typeIdentifier: TablePredicateSchemaTypeIdentifier?
     /// The value the predicate compares the cell against. Predicates that take no operand, such
     /// as `is_blank` or `date_is_today`, ignore it, and the top and bottom predicates use it as
     /// the threshold count N. Its `Value` case must match the data type `predicate_type`

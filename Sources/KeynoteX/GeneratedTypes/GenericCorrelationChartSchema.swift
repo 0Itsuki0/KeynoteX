@@ -18,7 +18,7 @@ public struct GenericCorrelationChartSchema: Codable, Hashable, Equatable, Senda
     /// back to their declared defaults. Declare presets in `presets.json`; a few types look
     /// first in the document's stylesheet, and their descriptions explain this.
     public var presetIdentifier: String?
-    public var typeIdentifier: GenericCorrelationChartSchemaTypeIdentifier?
+    public let typeIdentifier: GenericCorrelationChartSchemaTypeIdentifier?
     /// The horizontal (X) value axis. When omitted, the X axis keeps the appearance it inherits
     /// from the chart's style.
     @Indirect public var valueAxisX: ChartValueAxisSchema?

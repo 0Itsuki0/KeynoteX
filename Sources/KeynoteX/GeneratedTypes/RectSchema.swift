@@ -26,7 +26,7 @@ public struct RectSchema: Codable, Hashable, Equatable, Sendable {
     public var presetIdentifier: String?
     /// The width and height of the rectangle.
     @Indirect public var size: SizeSchema
-    public var typeIdentifier: RectSchemaTypeIdentifier?
+    public let typeIdentifier: RectSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

@@ -30,7 +30,7 @@ public struct LabelSchema: Codable, Hashable, Equatable, Sendable {
     public var presetIdentifier: String?
     /// The text of the title or caption.
     @Indirect public var text: TextSchema?
-    public var typeIdentifier: LabelSchemaTypeIdentifier?
+    public let typeIdentifier: LabelSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

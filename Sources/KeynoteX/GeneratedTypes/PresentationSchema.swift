@@ -27,7 +27,7 @@ public struct PresentationSchema: Codable, Hashable, Equatable, Sendable {
     /// The theme that supplies the presentation's slide layouts, styles, and backgrounds. If
     /// it's absent, the default is Keynote's White theme.
     @Indirect public var theme: KeynoteThemeSchema?
-    public var typeIdentifier: PresentationSchemaTypeIdentifier?
+    public let typeIdentifier: PresentationSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

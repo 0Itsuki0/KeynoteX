@@ -21,7 +21,7 @@ public struct TableCellFormatBoolFormatSchema: Codable, Hashable, Equatable, Sen
     /// The string displayed when the cell value is true (for example, `TRUE`, `Yes`, or `✓`).
     /// It's only read when the cell's `format_type` is `boolean`.
     public var trueString: String
-    public var typeIdentifier: TableCellFormatBoolFormatSchemaTypeIdentifier?
+    public let typeIdentifier: TableCellFormatBoolFormatSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

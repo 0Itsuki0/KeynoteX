@@ -17,7 +17,7 @@ public struct ChartDataChartDataRowSchema: Codable, Hashable, Equatable, Sendabl
     /// back to their declared defaults. Declare presets in `presets.json`; a few types look
     /// first in the document's stylesheet, and their descriptions explain this.
     public var presetIdentifier: String?
-    public var typeIdentifier: ChartDataChartDataRowSchemaTypeIdentifier?
+    public let typeIdentifier: ChartDataChartDataRowSchemaTypeIdentifier?
     /// The row's cells, in column order. Rows need not be the same length: a short row is padded
     /// with empty cells to the length of the longest row.
     public var values: [ChartDataChartDataValueSchema]

@@ -23,7 +23,7 @@ public struct ListLabelTypeListNumberLabelSchema: Codable, Hashable, Equatable, 
     public var scale: Double?
     /// Whether the numbers are tiered. The default is `false`.
     public var tiered: Bool?
-    public var typeIdentifier: ListLabelTypeListNumberLabelSchemaTypeIdentifier?
+    public let typeIdentifier: ListLabelTypeListNumberLabelSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

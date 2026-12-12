@@ -21,7 +21,7 @@ public struct ListLabelTypeListStringLabelSchema: Codable, Hashable, Equatable, 
     public var scale: Double?
     /// The string shown as the label.
     public var string: String
-    public var typeIdentifier: ListLabelTypeListStringLabelSchemaTypeIdentifier?
+    public let typeIdentifier: ListLabelTypeListStringLabelSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

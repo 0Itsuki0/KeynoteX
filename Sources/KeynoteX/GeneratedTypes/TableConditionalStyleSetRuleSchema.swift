@@ -25,7 +25,7 @@ public struct TableConditionalStyleSetRuleSchema: Codable, Hashable, Equatable, 
     public var presetKind: TableConditionalStyleSetRulePresetKindSchema?
     /// The text styling to apply when the predicate is true.
     @Indirect public var textStyle: ParagraphPropertiesSchema?
-    public var typeIdentifier: TableConditionalStyleSetRuleSchemaTypeIdentifier?
+    public let typeIdentifier: TableConditionalStyleSetRuleSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

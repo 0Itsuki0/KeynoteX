@@ -24,7 +24,7 @@ public struct TableFilterSetFilterSchema: Codable, Hashable, Equatable, Sendable
     /// when at least one rule's predicate matches; within a single-column filter, rules are
     /// implicitly combined with OR.
     public var rules: [TableFilterSetFilterRuleSchema]
-    public var typeIdentifier: TableFilterSetFilterSchemaTypeIdentifier?
+    public let typeIdentifier: TableFilterSetFilterSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

@@ -37,7 +37,7 @@ public struct InsetsSchema: Codable, Hashable, Equatable, Sendable {
     /// The top inset, in points, in the range `0` to `50000000`. Validation: minimum value `0`,
     /// maximum value `50000000`.
     public var top: Double?
-    public var typeIdentifier: InsetsSchemaTypeIdentifier?
+    public let typeIdentifier: InsetsSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

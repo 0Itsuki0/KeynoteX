@@ -20,7 +20,7 @@ public struct GenericTitleOwningSchema: Codable, Hashable, Equatable, Sendable {
     public var presetIdentifier: String?
     /// The object's title.
     @Indirect public var title: LabelSchema?
-    public var typeIdentifier: GenericTitleOwningSchemaTypeIdentifier?
+    public let typeIdentifier: GenericTitleOwningSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

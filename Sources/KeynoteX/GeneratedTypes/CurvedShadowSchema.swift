@@ -37,7 +37,7 @@ public struct CurvedShadowSchema: Codable, Hashable, Equatable, Sendable {
     /// The radius (size) of the cast shadow's blur, in the range `0` to `100`. Validation:
     /// minimum value `0`, maximum value `100`.
     public var radius: Double?
-    public var typeIdentifier: CurvedShadowSchemaTypeIdentifier?
+    public let typeIdentifier: CurvedShadowSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

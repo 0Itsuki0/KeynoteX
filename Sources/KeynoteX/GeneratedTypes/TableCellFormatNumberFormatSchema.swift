@@ -30,7 +30,7 @@ public struct TableCellFormatNumberFormatSchema: Codable, Hashable, Equatable, S
     /// back to their declared defaults. Declare presets in `presets.json`; a few types look
     /// first in the document's stylesheet, and their descriptions explain this.
     public var presetIdentifier: String?
-    public var typeIdentifier: TableCellFormatNumberFormatSchemaTypeIdentifier?
+    public let typeIdentifier: TableCellFormatNumberFormatSchemaTypeIdentifier?
     /// Whether to insert a thousands separator (for example, 1,234,567).
     public var useThousandsSeparator: Bool?
     /// The version of this object, in major.minor format. An object without one uses the latest

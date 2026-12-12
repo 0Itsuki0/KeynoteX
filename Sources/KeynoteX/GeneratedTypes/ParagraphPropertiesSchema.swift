@@ -95,7 +95,7 @@ public struct ParagraphPropertiesSchema: Codable, Hashable, Equatable, Sendable 
     public var spaceBefore: Double?
     public var startOnNewPage: Bool?
     public var tabs: [TabStopTypeSchema]?
-    public var typeIdentifier: ParagraphPropertiesSchemaTypeIdentifier?
+    public let typeIdentifier: ParagraphPropertiesSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

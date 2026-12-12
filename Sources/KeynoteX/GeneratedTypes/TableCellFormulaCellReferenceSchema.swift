@@ -49,7 +49,7 @@ public struct TableCellFormulaCellReferenceSchema: Codable, Hashable, Equatable,
     /// `Table.identifier` of that table. Omit it for a reference within the same table. An
     /// example in A1 notation is `Table 2::A1`.
     public var tableIdentifier: String?
-    public var typeIdentifier: TableCellFormulaCellReferenceSchemaTypeIdentifier?
+    public let typeIdentifier: TableCellFormulaCellReferenceSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

@@ -85,6 +85,9 @@ STRUCT_NAMES="$STRUCT_NAMES" perl -pi -e '
   s/^    (public var [A-Za-z0-9_`]+: (\w+)\??)$/exists $s{$2} ? "    \@Indirect $1" : $&/e
 ' "$GEN_DIR"/*.swift
 
+# Type identifiers are fixed per type, so make them immutable.
+sed -i '' 's/^    public var typeIdentifier:/    public let typeIdentifier:/' "$GEN_DIR"/*.swift
+
 # Replace previously generated types.
 mkdir -p "$OUT_DIR"
 rm -f "$OUT_DIR"/*.swift

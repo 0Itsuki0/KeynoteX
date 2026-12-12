@@ -29,7 +29,7 @@ public struct PlaybackOptionsSchema: Codable, Hashable, Equatable, Sendable {
     /// The playback start time. If it's absent, negative, or later than the end of the media,
     /// playback starts at the beginning.
     @Indirect public var startTime: DurationSchema?
-    public var typeIdentifier: PlaybackOptionsSchemaTypeIdentifier?
+    public let typeIdentifier: PlaybackOptionsSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

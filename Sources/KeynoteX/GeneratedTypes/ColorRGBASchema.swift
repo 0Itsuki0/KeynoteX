@@ -33,7 +33,7 @@ public struct ColorRGBASchema: Codable, Hashable, Equatable, Sendable {
     /// The red component, in the range `0` to `1`, expressed in the color space named by
     /// `color_space`. Validation: minimum value `0`, maximum value `1`.
     public var red: Double?
-    public var typeIdentifier: ColorRGBASchemaTypeIdentifier?
+    public let typeIdentifier: ColorRGBASchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out. The latest version of `Color.RGBA` is 1.1.
     public var version: String?

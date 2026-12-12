@@ -21,7 +21,7 @@ public struct ListLabelTypeListImageLabelSchema: Codable, Hashable, Equatable, S
     /// The height of the bullet image, as a fraction of the text height at the start of the
     /// paragraph; the image keeps its aspect ratio. The default is 1.0.
     public var scale: Double?
-    public var typeIdentifier: ListLabelTypeListImageLabelSchemaTypeIdentifier?
+    public let typeIdentifier: ListLabelTypeListImageLabelSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

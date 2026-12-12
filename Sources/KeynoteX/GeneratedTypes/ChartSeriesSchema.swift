@@ -85,7 +85,7 @@ public struct ChartSeriesSchema: Codable, Hashable, Equatable, Sendable {
     /// symbols exist only on 2D line, area, scatter, radar, and mixed line or area series, not
     /// on bubble or 3D series. Setting any shape other than `none` also turns data symbols on.
     public var symbolType: ChartSeriesSeriesSymbolTypeSchema?
-    public var typeIdentifier: ChartSeriesSchemaTypeIdentifier?
+    public let typeIdentifier: ChartSeriesSchemaTypeIdentifier?
     /// The text style of value labels drawn outside the series element.
     @Indirect public var valueLabelOutsideTextStyle: ParagraphPropertiesSchema?
     /// The position of a data point's value label relative to the point. Not every chart type

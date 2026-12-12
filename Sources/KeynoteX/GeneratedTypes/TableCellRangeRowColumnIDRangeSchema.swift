@@ -32,7 +32,7 @@ public struct TableCellRangeRowColumnIDRangeSchema: Codable, Hashable, Equatable
     public var topLeftColumnIdentifier: String
     /// The row ID of the top-left cell of the range.
     public var topLeftRowIdentifier: String
-    public var typeIdentifier: TableCellRangeRowColumnIDRangeSchemaTypeIdentifier?
+    public let typeIdentifier: TableCellRangeRowColumnIDRangeSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

@@ -26,7 +26,7 @@ public struct TableSortSchema: Codable, Hashable, Equatable, Sendable {
     /// applied if it's run again. It doesn't change the rendered `content`, which is already in
     /// sorted order.
     public var scope: TableSortScopeSchema?
-    public var typeIdentifier: TableSortSchemaTypeIdentifier?
+    public let typeIdentifier: TableSortSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

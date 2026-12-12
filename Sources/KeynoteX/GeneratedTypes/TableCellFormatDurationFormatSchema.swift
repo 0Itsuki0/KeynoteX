@@ -28,7 +28,7 @@ public struct TableCellFormatDurationFormatSchema: Codable, Hashable, Equatable,
     public var smallestUnit: TableCellFormatDurationFormatUnitSchema?
     /// The formatting style, which can be compact (“1h”), short (“1 hr”), or long (“1 hour”).
     public var style: TableCellFormatDurationFormatStyleSchema?
-    public var typeIdentifier: TableCellFormatDurationFormatSchemaTypeIdentifier?
+    public let typeIdentifier: TableCellFormatDurationFormatSchemaTypeIdentifier?
     /// Whether units are chosen automatically based on the duration's magnitude. If it's
     /// `false`, `smallest_unit` and `largest_unit` are used.
     public var useAutomaticUnits: Bool?

@@ -72,7 +72,7 @@ public struct ImageSchema: Codable, Hashable, Equatable, Sendable {
     /// when the object has none, or when it's hidden with `Label.is_visible` set to `false`;
     /// Keynote places a hidden title above the object, where it appears when it shows again.
     public var titleIsPositionedOnTop: Bool?
-    public var typeIdentifier: ImageSchemaTypeIdentifier?
+    public let typeIdentifier: ImageSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

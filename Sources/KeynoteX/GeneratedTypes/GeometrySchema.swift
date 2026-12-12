@@ -48,7 +48,7 @@ public struct GeometrySchema: Codable, Hashable, Equatable, Sendable {
     /// flipping are applied. The width or height may be zero for objects without an intrinsic
     /// size, such as audio.
     @Indirect public var size: SizeSchema
-    public var typeIdentifier: GeometrySchemaTypeIdentifier?
+    public let typeIdentifier: GeometrySchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

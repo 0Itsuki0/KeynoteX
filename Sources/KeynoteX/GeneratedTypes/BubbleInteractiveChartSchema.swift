@@ -62,7 +62,7 @@ public struct BubbleInteractiveChartSchema: Codable, Hashable, Equatable, Sendab
     public var showLegend: Bool?
     /// The object's title.
     @Indirect public var title: LabelSchema?
-    public var typeIdentifier: BubbleInteractiveChartSchemaTypeIdentifier?
+    public let typeIdentifier: BubbleInteractiveChartSchemaTypeIdentifier?
     /// The horizontal (X) value axis. When omitted, the X axis keeps the appearance it inherits
     /// from the chart's style.
     @Indirect public var valueAxisX: ChartValueAxisSchema?

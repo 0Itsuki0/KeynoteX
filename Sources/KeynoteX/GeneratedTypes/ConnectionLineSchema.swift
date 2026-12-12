@@ -48,7 +48,7 @@ public struct ConnectionLineSchema: Codable, Hashable, Equatable, Sendable {
     public var stroke: StrokeSchema?
     /// The tail end of the connection line.
     @Indirect public var tail: ConnectionLineEndSchema
-    public var typeIdentifier: ConnectionLineSchemaTypeIdentifier?
+    public let typeIdentifier: ConnectionLineSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

@@ -33,7 +33,7 @@ public struct TableCellFormatCurrencyFormatSchema: Codable, Hashable, Equatable,
     /// back to their declared defaults. Declare presets in `presets.json`; a few types look
     /// first in the document's stylesheet, and their descriptions explain this.
     public var presetIdentifier: String?
-    public var typeIdentifier: TableCellFormatCurrencyFormatSchemaTypeIdentifier?
+    public let typeIdentifier: TableCellFormatCurrencyFormatSchemaTypeIdentifier?
     /// Whether to insert a thousands separator (for example, $1,234,567.00).
     public var useThousandsSeparator: Bool?
     /// The version of this object, in major.minor format. An object without one uses the latest

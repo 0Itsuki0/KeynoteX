@@ -62,7 +62,7 @@ public struct ScatterInteractiveChartSchema: Codable, Hashable, Equatable, Senda
     public var showLegend: Bool?
     /// The object's title.
     @Indirect public var title: LabelSchema?
-    public var typeIdentifier: ScatterInteractiveChartSchemaTypeIdentifier?
+    public let typeIdentifier: ScatterInteractiveChartSchemaTypeIdentifier?
     /// The horizontal (X) value axis. When omitted, the X axis keeps the appearance it inherits
     /// from the chart's style.
     @Indirect public var valueAxisX: ChartValueAxisSchema?

@@ -35,7 +35,7 @@ public struct ParagraphPropertiesBorderStyleTypeSchema: Codable, Hashable, Equat
     /// Whether the paragraph has a trailing rule or border (right for left-to-right paragraphs,
     /// left for right-to-left paragraphs).
     public var trailing: Bool?
-    public var typeIdentifier: ParagraphPropertiesBorderStyleTypeSchemaTypeIdentifier?
+    public let typeIdentifier: ParagraphPropertiesBorderStyleTypeSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

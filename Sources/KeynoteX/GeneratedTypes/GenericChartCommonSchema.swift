@@ -46,7 +46,7 @@ public struct GenericChartCommonSchema: Codable, Hashable, Equatable, Sendable {
     public var showLegend: Bool?
     /// The object's title.
     @Indirect public var title: LabelSchema?
-    public var typeIdentifier: GenericChartCommonSchemaTypeIdentifier?
+    public let typeIdentifier: GenericChartCommonSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

@@ -34,7 +34,7 @@ public struct ContactShadowSchema: Codable, Hashable, Equatable, Sendable {
     /// The radius (size) of the cast shadow's blur, in the range `10` to `100`. Validation:
     /// minimum value `10`, maximum value `100`.
     public var radius: Double?
-    public var typeIdentifier: ContactShadowSchemaTypeIdentifier?
+    public let typeIdentifier: ContactShadowSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

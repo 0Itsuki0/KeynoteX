@@ -27,7 +27,7 @@ public struct TableCellStrokesSchema: Codable, Hashable, Equatable, Sendable {
     public var strokesRight: StrokeSchema?
     /// The stroke along the top edge of the cell.
     public var top: StrokeSchema?
-    public var typeIdentifier: TableCellStrokesSchemaTypeIdentifier?
+    public let typeIdentifier: TableCellStrokesSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

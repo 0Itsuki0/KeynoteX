@@ -27,7 +27,7 @@ public struct FillGradientSchema: Codable, Hashable, Equatable, Sendable {
     /// `fraction` isn't greater than the previous stop's, it's shown immediately after the
     /// previous stop.
     public var stops: [FillGradientStopSchema]
-    public var typeIdentifier: FillGradientSchemaTypeIdentifier?
+    public let typeIdentifier: FillGradientSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out. The latest version of `Fill.Gradient` is
     /// 1.1.

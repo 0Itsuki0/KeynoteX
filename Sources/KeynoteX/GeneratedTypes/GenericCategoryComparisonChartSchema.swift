@@ -23,7 +23,7 @@ public struct GenericCategoryComparisonChartSchema: Codable, Hashable, Equatable
     /// presets in `presets.json`; a few types look first in the document's stylesheet, and their
     /// descriptions explain this.
     public var presetIdentifier: String?
-    public var typeIdentifier: GenericCategoryComparisonChartSchemaTypeIdentifier?
+    public let typeIdentifier: GenericCategoryComparisonChartSchemaTypeIdentifier?
     /// The primary value axis, which carries the numeric scale to measure the series against.
     /// When omitted, the value axis keeps the appearance it inherits from the chart's style.
     @Indirect public var valueAxis: ChartValueAxisSchema?

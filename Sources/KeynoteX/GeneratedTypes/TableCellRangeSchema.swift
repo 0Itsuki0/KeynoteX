@@ -21,7 +21,7 @@ public struct TableCellRangeSchema: Codable, Hashable, Equatable, Sendable {
     /// first in the document's stylesheet, and their descriptions explain this.
     public var presetIdentifier: String?
     @Indirect public var rowColumnIDRange: TableCellRangeRowColumnIDRangeSchema
-    public var typeIdentifier: TableCellRangeSchemaTypeIdentifier?
+    public let typeIdentifier: TableCellRangeSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

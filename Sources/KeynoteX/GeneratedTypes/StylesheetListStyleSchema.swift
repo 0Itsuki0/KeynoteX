@@ -19,7 +19,7 @@ public struct StylesheetListStyleSchema: Codable, Hashable, Equatable, Sendable 
     /// is only a reference and carries no property values; otherwise, this is the style's
     /// complete set of resolved properties.
     @Indirect public var properties: ListPropertiesSchema
-    public var typeIdentifier: StylesheetListStyleSchemaTypeIdentifier?
+    public let typeIdentifier: StylesheetListStyleSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

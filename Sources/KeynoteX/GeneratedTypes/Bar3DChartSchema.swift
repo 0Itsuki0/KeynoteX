@@ -64,7 +64,7 @@ public struct Bar3DChartSchema: Codable, Hashable, Equatable, Sendable {
     public var showLegend: Bool?
     /// The object's title.
     @Indirect public var title: LabelSchema?
-    public var typeIdentifier: Bar3DChartSchemaTypeIdentifier?
+    public let typeIdentifier: Bar3DChartSchemaTypeIdentifier?
     /// The primary value axis, which carries the numeric scale to measure the series against.
     /// When omitted, the value axis keeps the appearance it inherits from the chart's style.
     @Indirect public var valueAxis: ChartValueAxisSchema?

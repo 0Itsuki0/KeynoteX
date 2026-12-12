@@ -37,7 +37,7 @@ public struct SlideLayoutSchema: Codable, Hashable, Equatable, Sendable {
     /// `false`, all layout objects are drawn behind all slide objects regardless of `contents`
     /// order.
     public var slideObjectsLayerWithLayout: Bool?
-    public var typeIdentifier: SlideLayoutSchemaTypeIdentifier?
+    public let typeIdentifier: SlideLayoutSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out. The latest version of `SlideLayout` is 1.1.
     public var version: String?

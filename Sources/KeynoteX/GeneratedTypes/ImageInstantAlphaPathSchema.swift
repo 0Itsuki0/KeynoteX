@@ -31,7 +31,7 @@ public struct ImageInstantAlphaPathSchema: Codable, Hashable, Equatable, Sendabl
     /// and then stretched to cover the natural size of the image. If absent, it's assumed to
     /// equal the natural size of the image.
     @Indirect public var size: SizeSchema?
-    public var typeIdentifier: ImageInstantAlphaPathSchemaTypeIdentifier?
+    public let typeIdentifier: ImageInstantAlphaPathSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

@@ -51,7 +51,7 @@ public struct CharacterPropertiesSchema: Codable, Hashable, Equatable, Sendable 
     public var strikethroughWidth: Double?
     public var stroke: ParagraphPropertiesBorderStyleTypeSchemaStroke?
     public var tracking: Double?
-    public var typeIdentifier: CharacterPropertiesSchemaTypeIdentifier?
+    public let typeIdentifier: CharacterPropertiesSchemaTypeIdentifier?
     public var underline: CharacterPropertiesUnderlineTypeSchema?
     @Indirect public var underlineColor: ColorSchema?
     /// The version of this object, in major.minor format. An object without one uses the latest

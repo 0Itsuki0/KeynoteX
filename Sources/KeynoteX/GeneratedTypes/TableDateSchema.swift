@@ -18,7 +18,7 @@ public struct TableDateSchema: Codable, Hashable, Equatable, Sendable {
     /// The number of seconds, with fractional precision, since 1970-01-01 00:00:00 UTC. A
     /// negative value represents a date before 1970.
     public var timeIntervalSince1970: Double
-    public var typeIdentifier: TableDateSchemaTypeIdentifier?
+    public let typeIdentifier: TableDateSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

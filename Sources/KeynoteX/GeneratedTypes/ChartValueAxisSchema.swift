@@ -103,7 +103,7 @@ public struct ChartValueAxisSchema: Codable, Hashable, Equatable, Sendable {
     public var title: String?
     /// The text style of the axis title, such as its font, size, and alignment.
     @Indirect public var titleTextStyle: ParagraphPropertiesSchema?
-    public var typeIdentifier: ChartValueAxisSchemaTypeIdentifier?
+    public let typeIdentifier: ChartValueAxisSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

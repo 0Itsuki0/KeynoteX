@@ -15,7 +15,7 @@ public struct StylesheetTableStyleCollectionBodyStrokeStyleSchema: Codable, Hash
     /// first in the document's stylesheet, and their descriptions explain this.
     public var presetIdentifier: String?
     @Indirect public var properties: TableVisualPropertiesBodyStrokePropertiesSchema
-    public var typeIdentifier: StylesheetTableStyleCollectionBodyStrokeStyleSchemaTypeIdentifier?
+    public let typeIdentifier: StylesheetTableStyleCollectionBodyStrokeStyleSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

@@ -46,7 +46,7 @@ public struct StylesheetTableStyleCollectionCellStyleSchema: Codable, Hashable, 
     /// first in the document's stylesheet, and their descriptions explain this.
     public var presetIdentifier: String?
     @Indirect public var properties: TableCellPropertiesSchema
-    public var typeIdentifier: StylesheetTableStyleCollectionCellStyleSchemaTypeIdentifier?
+    public let typeIdentifier: StylesheetTableStyleCollectionCellStyleSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

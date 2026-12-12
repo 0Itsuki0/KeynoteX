@@ -31,7 +31,7 @@ public struct NumberFormatTypeSchema: Codable, Hashable, Equatable, Sendable {
     /// back to their declared defaults. Declare presets in `presets.json`; a few types look
     /// first in the document's stylesheet, and their descriptions explain this.
     public var presetIdentifier: String?
-    public var typeIdentifier: NumberFormatTypeSchemaTypeIdentifier?
+    public let typeIdentifier: NumberFormatTypeSchemaTypeIdentifier?
     /// Whether to use uppercase, which applies only to the `roman` and `alpha` kinds; every
     /// other kind requires `false`. The default is `false`.
     public var upper: Bool?

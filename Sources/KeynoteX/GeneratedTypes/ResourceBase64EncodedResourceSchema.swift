@@ -25,7 +25,7 @@ public struct ResourceBase64EncodedResourceSchema: Codable, Hashable, Equatable,
     /// The resource's bytes as a Base64-encoded string. If the string can't be decoded, reading
     /// fails.
     public var string: String
-    public var typeIdentifier: ResourceBase64EncodedResourceSchemaTypeIdentifier?
+    public let typeIdentifier: ResourceBase64EncodedResourceSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out. The latest version of
     /// `Resource.Base64EncodedResource` is 2.0.

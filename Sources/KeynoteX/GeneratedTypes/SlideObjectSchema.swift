@@ -33,7 +33,7 @@ public struct SlideObjectSchema: Codable, Hashable, Equatable, Sendable {
     /// the layout the slide names; an identifier that matches nothing there creates a second,
     /// slide-owned copy alongside the layout's object.
     public var sourceKind: SlideObjectSourceKindSchema?
-    public var typeIdentifier: SlideObjectSchemaTypeIdentifier?
+    public let typeIdentifier: SlideObjectSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

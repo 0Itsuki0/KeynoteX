@@ -38,7 +38,7 @@ public struct ParagraphSchema: Codable, Hashable, Equatable, Sendable {
     /// paragraph inherits from a stylesheet paragraph style; otherwise, the properties are given
     /// here.
     @Indirect public var style: ParagraphPropertiesSchema?
-    public var typeIdentifier: ParagraphSchemaTypeIdentifier?
+    public let typeIdentifier: ParagraphSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

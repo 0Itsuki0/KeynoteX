@@ -41,7 +41,7 @@ public struct TableColumnHeaderSchema: Codable, Hashable, Equatable, Sendable {
     /// cell; for a column with no header or a blank header, a generic name (for example, `Column
     /// C`) may be used.
     public var title: String?
-    public var typeIdentifier: TableColumnHeaderSchemaTypeIdentifier?
+    public let typeIdentifier: TableColumnHeaderSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

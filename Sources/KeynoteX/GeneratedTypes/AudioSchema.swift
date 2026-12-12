@@ -43,7 +43,7 @@ public struct AudioSchema: Codable, Hashable, Equatable, Sendable {
     /// The resource that contains the audio data. If the resource isn't playable on the device,
     /// has no audio track, or contains video, the object has no effect.
     @Indirect public var resource: ResourceSchema
-    public var typeIdentifier: AudioSchemaTypeIdentifier?
+    public let typeIdentifier: AudioSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

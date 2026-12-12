@@ -10,7 +10,7 @@ public struct TextStrokeSchemaClass: Codable, Hashable, Equatable, Sendable {
     /// first in the document's stylesheet, and their descriptions explain this.
     public var presetIdentifier: String?
     public var stroke: StrokeSchema
-    public var typeIdentifier: TextStrokeSchemaTypeIdentifier?
+    public let typeIdentifier: TextStrokeSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

@@ -42,7 +42,7 @@ public struct TableVisualPropertiesOverallPropertiesSchema: Codable, Hashable, E
     /// list shorter than 15 entries is padded with generated presets, and a longer one is
     /// truncated.
     public var strokePresets: [TableVisualPropertiesStrokePresetSchema]?
-    public var typeIdentifier: TableVisualPropertiesOverallPropertiesSchemaTypeIdentifier?
+    public let typeIdentifier: TableVisualPropertiesOverallPropertiesSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

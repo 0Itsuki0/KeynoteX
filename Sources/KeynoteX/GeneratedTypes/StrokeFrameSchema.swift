@@ -19,7 +19,7 @@ public struct StrokeFrameSchema: Codable, Hashable, Equatable, Sendable {
     /// `100`. Some picture frames have an effective minimum higher than 10%, and a smaller value
     /// is raised to that minimum. Validation: minimum value `10`, maximum value `100`.
     public var scalePercent: Double?
-    public var typeIdentifier: StrokeFrameSchemaTypeIdentifier?
+    public let typeIdentifier: StrokeFrameSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

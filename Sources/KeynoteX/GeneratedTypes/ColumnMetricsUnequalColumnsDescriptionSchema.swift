@@ -26,7 +26,7 @@ public struct ColumnMetricsUnequalColumnsDescriptionSchema: Codable, Hashable, E
     /// back to their declared defaults. Declare presets in `presets.json`; a few types look
     /// first in the document's stylesheet, and their descriptions explain this.
     public var presetIdentifier: String?
-    public var typeIdentifier: ColumnMetricsUnequalColumnsDescriptionSchemaTypeIdentifier?
+    public let typeIdentifier: ColumnMetricsUnequalColumnsDescriptionSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

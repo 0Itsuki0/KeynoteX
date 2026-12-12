@@ -20,7 +20,7 @@ public struct LineSpacingTypeSchema: Codable, Hashable, Equatable, Sendable {
     /// back to their declared defaults. Declare presets in `presets.json`; a few types look
     /// first in the document's stylesheet, and their descriptions explain this.
     public var presetIdentifier: String?
-    public var typeIdentifier: LineSpacingTypeSchemaTypeIdentifier?
+    public let typeIdentifier: LineSpacingTypeSchemaTypeIdentifier?
     /// The amount of line spacing, interpreted according to `kind`: a multiplier for `relative`
     /// (1.0 is single-spaced, 2.0 double-spaced), otherwise a measurement in points. A negative
     /// value is meaningful only for `between`, where it tightens the space between lines.

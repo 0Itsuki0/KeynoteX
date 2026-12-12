@@ -35,7 +35,7 @@ public struct TableTransformationInfoSchema: Codable, Hashable, Equatable, Senda
     /// version 1.0 doesn't support. Without it, the table is a plain grid of rows and columns,
     /// which may still have `filter_set` or `sort`.
     @Indirect public var structure: TableTransformationInfoStructureSchema?
-    public var typeIdentifier: TableTransformationInfoSchemaTypeIdentifier?
+    public let typeIdentifier: TableTransformationInfoSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

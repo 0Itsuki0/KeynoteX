@@ -64,7 +64,7 @@ public struct ColumnChartSchema: Codable, Hashable, Equatable, Sendable {
     public var showLegend: Bool?
     /// The object's title.
     @Indirect public var title: LabelSchema?
-    public var typeIdentifier: ColumnChartSchemaTypeIdentifier?
+    public let typeIdentifier: ColumnChartSchemaTypeIdentifier?
     /// The primary value axis, which carries the numeric scale to measure the series against.
     /// When omitted, the value axis keeps the appearance it inherits from the chart's style.
     @Indirect public var valueAxis: ChartValueAxisSchema?

@@ -17,7 +17,7 @@ public struct ParagraphHyperlinkFieldSchema: Codable, Hashable, Equatable, Senda
     @Indirect public var run: TextRunSchema
     /// The link destination.
     @Indirect public var target: HyperlinkSchema
-    public var typeIdentifier: ParagraphHyperlinkFieldSchemaTypeIdentifier?
+    public let typeIdentifier: ParagraphHyperlinkFieldSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

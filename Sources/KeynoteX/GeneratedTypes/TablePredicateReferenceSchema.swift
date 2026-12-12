@@ -32,7 +32,7 @@ public struct TablePredicateReferenceSchema: Codable, Hashable, Equatable, Senda
     /// The identifier of another table, for a cross-table reference. It matches the
     /// `Table.identifier` of that table. Omit it for a reference within the same table.
     public var tableIdentifier: String?
-    public var typeIdentifier: TablePredicateReferenceSchemaTypeIdentifier?
+    public let typeIdentifier: TablePredicateReferenceSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

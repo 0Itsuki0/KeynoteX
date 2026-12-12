@@ -89,7 +89,7 @@ public struct StylesheetTableStyleCollectionSchema: Codable, Hashable, Equatable
     public var presetIdentifier: String?
     @Indirect public var tableNameShapeStyle: StylesheetShapeStyleSchema?
     @Indirect public var tableNameStyle: StylesheetParagraphStyleSchema?
-    public var typeIdentifier: StylesheetTableStyleCollectionSchemaTypeIdentifier?
+    public let typeIdentifier: StylesheetTableStyleCollectionSchemaTypeIdentifier?
     /// The version of this object, in major.minor format. An object without one uses the latest
     /// version of its type, so you can leave it out.
     public var version: String?

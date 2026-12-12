@@ -50,7 +50,7 @@ public struct TableCellSchema: Codable, Hashable, Equatable, Sendable {
     /// The cell's paragraph and text style override (font, size, color, and alignment). If it's
     /// set, it overrides the table-, column-, and row-level defaults for this cell only.
     @Indirect public var textProperties: ParagraphPropertiesSchema?
-    public var typeIdentifier: TableCellSchemaTypeIdentifier?
+    public let typeIdentifier: TableCellSchemaTypeIdentifier?
     /// The cell's typed underlying value (`number`, `text`, `date`, `boolean`, or `rich_text`),
     /// which lets a reader recover the value's type when `value` is only the formatted string.
     /// It's absent when the value has no typed form: a formula that evaluated to an error
