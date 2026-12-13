@@ -14,11 +14,31 @@ A `.keyx` file is a ZIP archive. At its top level, it contains up to three JSON 
 - `Data/`: Media files, such as images and movies, that objects in `main.json` refer to by name.
 
 
+> The Keynote Interchange Format itself is still beta, which means both the format itself as well as this package is subject to breaking changes.
 
 
-JSON schema: https://developer.apple.com/documentation/keynoteinterchangeformat/downloading-the-schema-for-keynote-interchange-format
+## Installation
 
-download link: https://developer.apple.com/download/files/keynote-interchange-format-json-schema.zip
+
+Add the package with Swift Package Manager. In Xcode, choose **File > Add Package Dependencies…** and enter `https://github.com/0Itsuki0/KeynoteX`. Or add it to your `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/0Itsuki0/KeynoteX", branch: "main"),
+],
+targets: [
+    .target(
+        name: "YourTarget",
+        dependencies: ["KeynoteX"]
+    ),
+]
+```
+
+
+## Usage
+
+For more examples, please refer to [Examples](./Examples/main.swift).
+
 
 
 ----
@@ -57,6 +77,7 @@ final class IndirectStorage<Value> {   // the heap box
 - **Value semantics are kept.** Copying a parent copies the pointer, so both copies share one box. A box is never modified: setting the property creates a new box. Changing one copy therefore never affects the other, and the types behave exactly like plain structs. Even `copy.rgba.red = 1` reads the value, changes it, and stores it in a new box.
 - **`Sendable` is checked, not `@unchecked`.** The box is a `final class` with a single `let`, so the compiler can prove it's `Sendable` whenever `Value` is.
 - **The other conformances forward to the wrapped value.** `Equatable`, `Hashable`, `Decodable` and `Encodable` all use the value inside the box, so `==`, hashing and JSON are the same as without the wrapper. Two extra overloads on `KeyedDecodingContainer` / `KeyedEncodingContainer` make an optional `@Indirect` property behave like a plain optional: a missing key decodes to `nil`, and `nil` is left out when encoding.
+- **Arrays and dictionaries don't need it.** `Array` and `Dictionary` already keep their elements in a heap buffer: the property itself is one 8-byte pointer however large the elements are (`children: [CanvasObjectSchema]` adds 8 bytes to `GroupSchema`). Copying the parent only bumps the buffer's reference count, and elements are copied later only if one copy is changed. So the compiler never generates element-copy code inside the parent's copy code, and wrapping them in `Indirect` would only add a second box. `@Indirect` is applied only to properties typed `Name` or `Name?`, not `[Name]` or `[String: Name]`.
 - **Code that uses the types doesn't change.** Because it's a property wrapper, the property's type is unchanged (`chart: ChartSchema?`), and reads and writes look the same.
 
 **Cost:** one heap allocation per nested value, and a new allocation each time such a property is set.

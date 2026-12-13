@@ -194,3 +194,149 @@ extension FillSchema {
         )
     }
 }
+
+/// Canvas object contains:
+/// - The object itself, such as a shape, text box, image, movie, audio clip, table, chart,
+/// connection line, or group. and
+/// - a sound attached to a slide.
+///
+/// Note:
+/// 1. If a CanvasObjectSchema contains more than one object (unless they are grouped with group), only one of those will show up correctly.
+extension CanvasObjectSchema {
+    public init(chart: ChartSchema, audio: AudioSchema? = nil) {
+        self.init(
+            audio: audio,
+            presetIdentifier: nil,
+            typeIdentifier: .comAppleAppsContentLanguageCanvasObject,
+            version: nil,
+            chart: chart,
+            connectionLine: nil,
+            group: nil,
+            image: nil,
+            movie: nil,
+            shape: nil,
+            table: nil,
+            textbox: nil
+        )
+    }
+
+    public init(connectionLine: ConnectionLineSchema, audio: AudioSchema? = nil)
+    {
+        self.init(
+            audio: audio,
+            presetIdentifier: nil,
+            typeIdentifier: .comAppleAppsContentLanguageCanvasObject,
+            version: nil,
+            chart: nil,
+            connectionLine: connectionLine,
+            group: nil,
+            image: nil,
+            movie: nil,
+            shape: nil,
+            table: nil,
+            textbox: nil
+        )
+    }
+
+    public init(group: GroupSchema, audio: AudioSchema? = nil) {
+        self.init(
+            audio: audio,
+            presetIdentifier: nil,
+            typeIdentifier: .comAppleAppsContentLanguageCanvasObject,
+            version: nil,
+            chart: nil,
+            connectionLine: nil,
+            group: group,
+            image: nil,
+            movie: nil,
+            shape: nil,
+            table: nil,
+            textbox: nil
+        )
+    }
+
+    public init(image: ImageSchema, audio: AudioSchema? = nil) {
+        self.init(
+            audio: audio,
+            presetIdentifier: nil,
+            typeIdentifier: .comAppleAppsContentLanguageCanvasObject,
+            version: nil,
+            chart: nil,
+            connectionLine: nil,
+            group: nil,
+            image: image,
+            movie: nil,
+            shape: nil,
+            table: nil,
+            textbox: nil
+        )
+    }
+
+    public init(movie: MovieSchema, audio: AudioSchema? = nil) {
+        self.init(
+            audio: audio,
+            presetIdentifier: nil,
+            typeIdentifier: .comAppleAppsContentLanguageCanvasObject,
+            version: nil,
+            chart: nil,
+            connectionLine: nil,
+            group: nil,
+            image: nil,
+            movie: movie,
+            shape: nil,
+            table: nil,
+            textbox: nil
+        )
+    }
+
+    public init(shape: ShapeSchema, audio: AudioSchema? = nil) {
+        self.init(
+            audio: audio,
+            presetIdentifier: nil,
+            typeIdentifier: .comAppleAppsContentLanguageCanvasObject,
+            version: nil,
+            chart: nil,
+            connectionLine: nil,
+            group: nil,
+            image: nil,
+            movie: nil,
+            shape: shape,
+            table: nil,
+            textbox: nil
+        )
+    }
+
+    public init(table: TableSchema, audio: AudioSchema? = nil) {
+        self.init(
+            audio: audio,
+            presetIdentifier: nil,
+            typeIdentifier: .comAppleAppsContentLanguageCanvasObject,
+            version: nil,
+            chart: nil,
+            connectionLine: nil,
+            group: nil,
+            image: nil,
+            movie: nil,
+            shape: nil,
+            table: table,
+            textbox: nil
+        )
+    }
+
+    public init(textbox: TextboxSchema, audio: AudioSchema? = nil) {
+        self.init(
+            audio: audio,
+            presetIdentifier: nil,
+            typeIdentifier: .comAppleAppsContentLanguageCanvasObject,
+            version: nil,
+            chart: nil,
+            connectionLine: nil,
+            group: nil,
+            image: nil,
+            movie: nil,
+            shape: nil,
+            table: nil,
+            textbox: textbox
+        )
+    }
+}

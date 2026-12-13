@@ -7,6 +7,7 @@ public enum KeynoteError: LocalizedError {
     case duplicateIdentifier
     case presetDNE
     case invalidSourceKeyX(reason: String)
+    case emptySlides
 
     public var errorDescription: String? {
         switch self {
@@ -18,6 +19,8 @@ public enum KeynoteError: LocalizedError {
             "Preset for the given identifier does not exist."
         case .invalidSourceKeyX(let reason):
             "Source file is invalid: " + reason
+        case .emptySlides:
+            "Keyx document requires at least one slide."
         }
     }
 }
@@ -63,6 +66,7 @@ public struct KeynoteDocument {
         self.data = data
     }
 
+    /// `theme`: The name of the theme to base the presentation on, as shown in Keynote's theme chooser (for example, `White` or `Gradient`).
     public init(
         theme: String = "White",
         slides: Int = 1,
@@ -303,6 +307,7 @@ extension KeynoteDocument {
 extension KeynoteDocument {
     /// Save a `KeynoteDocument` as Keynote
     public func save(to url: URL) throws {
+        try self.validate()
         let keynotePackage = try self.createKeynotePackage()
         try Self.zip(keynotePackage, to: url)
     }
@@ -409,148 +414,22 @@ extension KeynoteDocument {
     }
 }
 
-// MARK: - SwiftUI Document Conformance
+// TODO: - consider adding SwiftUI Document Conformance
+// https://developer.apple.com/documentation/swiftui/document
+// https://developer.apple.com/documentation/swiftui/filewrapperdocumentreader
 //import SwiftUI
 //extension KeynoteDocument: Document {
-//    
+//
 //}
 
-//
-//import SwiftUI
-//import UniformTypeIdentifiers
-//
-//nonisolated extension UTType {
-//    static var lens: UTType {
-//        UTType(exportedAs: "itsuki.enjoy.DevLens.LensDoc", conformingTo: .data)
-//    }
-//}
-//
-//nonisolated extension LensDocument: Codable {
-//    enum CodingKeys: CodingKey {
-//        case imageData
-//        case shapes
-//        case rulers
-//        case texts
-//        case objectDisplayOrder
-//        case indicatorColor
-//    }
-//
-//    init(from decoder: any Decoder) throws {
-//        let container = try decoder.container(keyedBy: CodingKeys.self)
-//        self.imageData = try container.decode(Data.self, forKey: .imageData)
-//
-//        self.shapes =
-//        (try? container.decode([ShapeConfig].self, forKey: .shapes)) ?? []
-//        self.rulers =
-//        (try? container.decode([RulerConfig].self, forKey: .rulers)) ?? []
-//        self.texts =
-//        (try? container.decode([TextConfig].self, forKey: .texts)) ?? []
-//
-//        var fallbackIds: [UUID] = shapes.map(\.id)
-//        fallbackIds.append(contentsOf: rulers.map(\.id))
-//        fallbackIds.append(contentsOf: texts.map(\.id))
-//
-//        self.objectDisplayOrder =
-//        (try? container.decode([UUID].self, forKey: .objectDisplayOrder))
-//        ?? fallbackIds
-//
-//        self.indicatorColor = try? container.decodeIfPresent(
-//            Color.Resolved.self,
-//            forKey: .indicatorColor
-//        )
-//    }
-//}
-//
-//struct LensDocument: FileDocument {
-//    var imageData: Data
-//
-//    static var readableContentTypes: [UTType] { [.lens, .png] }
-//
-//    var shapes: [ShapeConfig] = []
-//    var rulers: [RulerConfig] = []
-//    var texts: [TextConfig] = []
-//    var objectDisplayOrder: [UUID] = []
-//
-//    var indicatorColor: Color.Resolved? = nil
-//
-//    init(
-//        imageData: Data,
-//        shapes: [ShapeConfig] = [],
-//        rulers: [RulerConfig] = [],
-//        texts: [TextConfig] = [],
-//        objectDisplayOrder: [UUID] = [],
-//        indicatorColor: Color? = nil
-//    ) {
-//        self.imageData = imageData
-//        self.shapes = shapes
-//        self.rulers = rulers
-//        self.texts = texts
-//        self.objectDisplayOrder = objectDisplayOrder
-//        if let indicatorColor {
-//            self.indicatorColor = indicatorColor.resolve(
-//                in: EnvironmentValues()
-//            )
-//        }
-//    }
-//
-//    init(url: URL) throws {
-//        let _ = url.startAccessingSecurityScopedResource()
-//        let data = try Data(contentsOf: url)
-//        if url.isLens {
-//            let decodedDocument = try JSONDecoder().decode(
-//                LensDocument.self,
-//                from: data
-//            )
-//            self = decodedDocument
-//        } else {
-//            self.imageData = data
-//        }
-//    }
-//
-//    init(configuration: ReadConfiguration) throws {
-//        guard let data = configuration.file.regularFileContents else {
-//            throw CocoaError(.fileReadCorruptFile)
-//        }
-//
-//        if configuration.contentType == .image {
-//            self.imageData = data
-//        } else {
-//            let decodedDocument = try JSONDecoder().decode(
-//                LensDocument.self,
-//                from: data
-//            )
-//            self = decodedDocument
-//        }
-//    }
-//
-//    func save(to url: URL) throws {
-//        let _ = url.startAccessingSecurityScopedResource()
-//        if UTType(filenameExtension: url.pathExtension) == .lens {
-//            let encoder = JSONEncoder()
-//            encoder.dateEncodingStrategy = .iso8601
-//            let data = try encoder.encode(self)
-//            try data.write(to: url)
-//        } else {
-//            try imageData.write(to: url)
-//        }
-//    }
-//
-//    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
-//        if configuration.contentType == .lens {
-//            let encoder = JSONEncoder()
-//            encoder.dateEncodingStrategy = .iso8601
-//            let data = try encoder.encode(self)
-//            return FileWrapper(regularFileWithContents: data)
-//        } else {
-//            return FileWrapper(regularFileWithContents: imageData)
-//        }
-//    }
-//}
-
-
-// TODO: - consider adding validation before saving?
+// TODO: - add more validation before saving
 /// https://developer.apple.com/documentation/keynoteinterchangeformat/understanding-authoring-requirements-for-keynote-interchange-format
 /// func validate() {}
 
-
-
+extension KeynoteDocument {
+    private func validate() throws(KeynoteError) {
+        if self.presentation.slides.isEmpty {
+            throw KeynoteError.emptySlides
+        }
+    }
+}

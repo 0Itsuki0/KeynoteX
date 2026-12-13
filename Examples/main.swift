@@ -89,22 +89,18 @@ private func withTextShapeData() {
         textRuns: nil
     )
 
+    /// Canvas object contains:
+    /// - The object itself, such as a shape, text box, image, movie, audio clip, table, chart,
+    /// connection line, or group. and
+    /// - a sound attached to a slide.
+    ///
+    /// Note:
+    /// 1. If a CanvasObjectSchema contains more than one object (unless they are grouped with group), only one of those will show up correctly.
     slide.contents?.append(
         SlideObjectSchema(
             instructionalText: nil,
             isLocked: false,
             object: CanvasObjectSchema(
-                audio: nil,
-                presetIdentifier: nil,
-                typeIdentifier: .comAppleAppsContentLanguageCanvasObject,
-                version: nil,
-                chart: nil,
-                connectionLine: nil,
-                group: nil,
-                image: nil,
-                movie: nil,
-                shape: nil,
-                table: nil,
                 textbox: TextboxSchema(
                     aspectRatioLocked: nil,
                     caption: nil,
@@ -194,17 +190,6 @@ private func withTextShapeData() {
             instructionalText: nil,
             isLocked: false,
             object: CanvasObjectSchema(
-                audio: nil,
-                presetIdentifier: nil,
-                typeIdentifier: .comAppleAppsContentLanguageCanvasObject,
-                version: nil,
-                chart: nil,
-                connectionLine: nil,
-                group: nil,
-                image: nil,
-                movie: nil,
-                shape: nil,
-                table: nil,
                 textbox: TextboxSchema(
                     aspectRatioLocked: nil,
                     caption: nil,
@@ -283,18 +268,7 @@ private func withTextShapeData() {
             instructionalText: nil,
             isLocked: false,
             object: CanvasObjectSchema(
-                audio: nil,
-                presetIdentifier: nil,
-                typeIdentifier: .comAppleAppsContentLanguageCanvasObject,
-                version: nil,
-                chart: nil,
-                connectionLine: nil,
-                group: nil,
-                image: nil,
-                movie: nil,
                 shape: shape,
-                table: nil,
-                textbox: nil
             ),
             placeholderInfo: nil,
             presetIdentifier: nil,
@@ -361,19 +335,7 @@ private func withTextShapeData() {
                     instructionalText: nil,
                     isLocked: false,
                     object: CanvasObjectSchema(
-                        audio: nil,
-                        presetIdentifier: nil,
-                        typeIdentifier:
-                            .comAppleAppsContentLanguageCanvasObject,
-                        version: nil,
-                        chart: nil,
-                        connectionLine: nil,
-                        group: nil,
                         image: image,
-                        movie: nil,
-                        shape: nil,
-                        table: nil,
-                        textbox: nil
                     ),
                     placeholderInfo: nil,
                     presetIdentifier: nil,
@@ -470,18 +432,7 @@ private func withPreset() {
             instructionalText: nil,
             isLocked: false,
             object: CanvasObjectSchema(
-                audio: nil,
-                presetIdentifier: nil,
-                typeIdentifier: .comAppleAppsContentLanguageCanvasObject,
-                version: nil,
-                chart: nil,
-                connectionLine: nil,
-                group: nil,
-                image: nil,
-                movie: nil,
                 shape: shape,
-                table: nil,
-                textbox: nil
             ),
             placeholderInfo: nil,
             presetIdentifier: nil,
