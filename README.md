@@ -3,8 +3,15 @@
 A Package built on top of Apple's [Keynote Interchange Format](https://developer.apple.com/documentation/keynoteinterchangeformat),
 providing Swift interfaces for working with Keynote presentation using this Keynote Interchange Format.
 
+A `.keyx` file is a ZIP archive. At its top level, it contains up to three JSON files and a directory of media:
 
 
+![A diagram of a document named MyPresentation.keyx. The document contains three JSON files, main.json, manifest.json, and presets.json, followed by a directory named Data that contains an image file named photo.jpg.](https://developer.apple.com/tutorials/images/com.apple.KeynoteInterchangeFormat/understanding-keynote-interchange-format-structure-01~dark@2x.png)
+
+- `main.json`: The presentation itself: its theme, slide size, and slides. This is the only file a document requires.
+- `manifest.json`: The version of Keynote Interchange Format that the document uses.
+- `presets.json`: Reusable sets of properties that objects in `main.json` can adopt.
+- `Data/`: Media files, such as images and movies, that objects in `main.json` refer to by name.
 
 
 
